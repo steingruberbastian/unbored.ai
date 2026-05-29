@@ -1,0 +1,31 @@
+# LaTeX build artifacts
+Bericht/*.aux
+Bericht/*.log
+Bericht/*.out
+Bericht/*.toc
+Bericht/*.fdb_latexmk
+Bericht/*.fls
+Bericht/*.synctex.gz
+
+# Secrets
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Backend
+backend/target/
+backend/.mvn/
+
+# Build scripts
+Präsentation/build.py
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store

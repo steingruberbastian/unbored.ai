@@ -1,0 +1,732 @@
+% ============================================================
+%  unbored.ai – Projektbericht
+%  Bastian Steingruber | Technologietrends in der Informatik 2026-FS
+% ============================================================
+\documentclass[12pt, a4paper]{article}
+
+% ---------- Encoding & Sprache ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+
+% ---------- Schriften ----------
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- Seitenränder ----------
+\usepackage[a4paper, top=2.5cm, bottom=2.8cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+
+% ---------- Farben ----------
+\usepackage{xcolor}
+\definecolor{primary}{HTML}{6366F1}
+\definecolor{primarydark}{HTML}{4338CA}
+\definecolor{accent}{HTML}{8B5CF6}
+\definecolor{lightbg}{HTML}{F0F0FF}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{warnyellow}{HTML}{FEF3C7}
+\definecolor{warnborder}{HTML}{F59E0B}
+\definecolor{successgreen}{HTML}{ECFDF5}
+\definecolor{successborder}{HTML}{10B981}
+
+% ---------- Grafik & TikZ ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning, fit, backgrounds}
+
+% ---------- Tabellen ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+
+% ---------- Listen ----------
+\usepackage{enumitem}
+
+% ---------- Kopf-/Fusszeilen ----------
+\usepackage{fancyhdr}
+
+% ---------- Abschnittsstile ----------
+\usepackage{titlesec}
+
+% ---------- Code ----------
+\usepackage{listings}
+\usepackage{lstautogobble}
+
+% ---------- Boxen ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, listings}
+
+% ---------- Hyperlinks ----------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks  = true,
+    linkcolor   = primary,
+    urlcolor    = primary,
+    citecolor   = primary,
+    pdftitle    = {Projektbericht – unbored.ai},
+    pdfauthor   = {Bastian Steingruber},
+    pdfsubject  = {Technologietrends in der Informatik 2026-FS},
+}
+
+% ---------- Weitere ----------
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{setspace}
+\setlength{\parskip}{6pt}
+
+% ============================================================
+%  STYLING
+% ============================================================
+
+% Kopf-/Fusszeilen
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{unbored.ai – Projektbericht}}
+\fancyhead[R]{\small\textcolor{muted}{Bastian Steingruber}}
+\fancyfoot[C]{\small\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{{\color{primary!50}\hrule width\headwidth height\headrulewidth}}
+
+% Section-Stile
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}
+  {\color{primary}\thesection\enspace}{0pt}{}
+  [\vspace{-4pt}{\color{primary!40}\titlerule[1pt]}]
+\titlespacing{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{primarydark}}
+  {\thesubsection\enspace}{0pt}{}
+\titlespacing{\subsection}{0pt}{14pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{primarydark}}
+  {\thesubsubsection\enspace}{0pt}{}
+\titlespacing{\subsubsection}{0pt}{10pt}{2pt}
+
+% Code-Stil
+\lstdefinestyle{json}{
+    language=Java,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{primary!25},
+    commentstyle=\color{muted},
+    keywordstyle=\color{primary}\bfseries,
+    stringstyle=\color{accent},
+    numbers=left,
+    numberstyle=\tiny\color{muted},
+    numbersep=8pt,
+    xleftmargin=18pt,
+    autogobble=true,
+    aboveskip=8pt,
+    belowskip=4pt,
+}
+\lstset{style=json}
+
+% Farbboxen
+\tcbset{
+    base/.style={
+        enhanced, breakable, arc=6pt,
+        left=8pt, right=8pt, top=6pt, bottom=6pt,
+        fonttitle=\bfseries\small,
+    }
+}
+
+\newtcolorbox{techbox}[1]{
+    base,
+    colback=lightbg,
+    colframe=primary!35,
+    title={\textcolor{primary}{#1}},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=white, colframe=primary!30, arc=4pt,
+                        left=4pt, right=4pt, top=2pt, bottom=2pt},
+}
+
+\newtcolorbox{warnbox}{
+    base,
+    colback=warnyellow,
+    colframe=warnborder,
+}
+
+\newtcolorbox{successbox}{
+    base,
+    colback=successgreen,
+    colframe=successborder,
+}
+
+% ============================================================
+%  DOKUMENT
+% ============================================================
+\begin{document}
+
+% ---- Titelseite ----
+\begin{titlepage}
+    \pagecolor{primary}
+    \color{white}
+    \vspace*{1.8cm}
+    \begin{center}
+        {\fontsize{52}{58}\selectfont\bfseries unbored.ai}\\[0.4cm]
+        {\large\color{white!75} Dein KI-gestützter, wettergerechter Tagesplaner}
+        \vspace{1.8cm}
+
+        \textcolor{white!40}{\rule{0.55\textwidth}{0.4pt}}
+        \vspace{0.7cm}
+
+        {\large\bfseries Projektbericht}\\[0.25cm]
+        {\normalsize Modul: Technologietrends in der Informatik (2026-FS)}\\[0.15cm]
+        {\normalsize Dozent: Christian Weber}
+
+        \vspace{0.7cm}
+        \textcolor{white!40}{\rule{0.55\textwidth}{0.4pt}}
+        \vspace{0.7cm}
+
+        {\large Bastian Steingruber}\\[0.2cm]
+        {\small\color{white!70} Matrikelnummer: 23-290-695}\\[0.5cm]
+        {\small\color{white!70} Abgabe Bericht: 10. Mai 2026 \quad|\quad Präsentation: 11. Mai 2026}
+
+        \vspace{0.5cm}
+    \end{center}
+\end{titlepage}
+\nopagecolor
+
+% ---- Inhaltsverzeichnis ----
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Einleitung und Projektziel}
+% ============================================================
+
+\subsection{Ausgangslage}
+
+Wer kennt es nicht: Man hat freie Zeit, weiss aber nicht, wie man sie sinnvoll verbringen soll.
+Die schier unüberschaubare Anzahl an Möglichkeiten – Restaurants, Museen, Parks, Sportanlagen –
+führt zu Entscheidungslähmung. Erschwerend kommt hinzu, dass das Wetter entscheidend beeinflusst,
+welche Aktivitäten überhaupt infrage kommen.
+
+\textbf{unbored.ai} löst genau dieses Problem: Die Applikation erstellt auf Knopfdruck einen
+personalisierten Tagesplan, der auf den Interessen des Nutzers, dem aktuellen Wetter und dem
+gewählten Standort basiert – und die Ergebnisse direkt auf einer interaktiven Karte zeigt.
+
+\subsection{Projektziel}
+
+Das Projekt verfolgt zwei übergeordnete Ziele:
+
+\begin{enumerate}[label=\textcolor{primary}{\bfseries\arabic*.}, leftmargin=*]
+    \item \textbf{Technisches Ziel:} Mehrere moderne Technologien und externe APIs
+          zu einer kohärenten Webanwendung verbinden – KI-gestützte Planung, Echtzeit-Wetterdaten
+          und interaktive Kartendarstellung als Gesamtlösung.
+    \item \textbf{Funktionales Ziel:} Dem Nutzer innerhalb von Sekunden einen sinnvollen,
+          auf Wetter und Interessen abgestimmten Tagesplan mit 4–6 konkreten Aktivitäten liefern.
+\end{enumerate}
+
+\subsection{Kernfunktionen im Überblick}
+
+\begin{itemize}[label=\textcolor{primary}{$\bullet$}, leftmargin=*]
+    \item Standorteingabe mit Echtzeit-Autocomplete (Stadt, Land)
+    \item Interessenauswahl via Klick-Tags und optionalem Freitextfeld
+    \item Automatischer Wetterdatenabruf für den gewählten Tag (5-Tage-Fenster)
+    \item KI-generierter Tagesplan, der das Wetter zwingend berücksichtigt
+    \item Zeitstrahl-Darstellung der Aktivitäten und interaktive Google Maps-Karte mit Markern
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{screenshot_1.png}
+\caption{Startseite von unbored.ai – Eingabemaske mit Stadtfeld, Datum, Interessen-Tags und Freitextfeld}
+\end{figure}
+
+\newpage
+% ============================================================
+\section{Eingesetzte Technologien}
+% ============================================================
+
+\subsection{Überblick}
+
+Die folgende Tabelle zeigt alle eingesetzten Technologien auf einen Blick:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Technologie} & \textbf{Schicht} & \textbf{Einsatzzweck} \\
+\midrule
+React 18 + TypeScript   & Frontend   & Benutzeroberfläche, Komponenten \\
+Vite 6                  & Frontend   & Build-Tool, Dev-Server mit HMR \\
+Spring Boot 3.5 (Java 21) & Backend  & REST-API, Orchestrierung aller Services \\
+OpenAI GPT-4o-mini      & Backend    & KI-gestützte Tagesplan-Generierung \\
+OpenWeatherMap API      & Backend    & 5-Tage-Wettervorhersage \\
+Google Maps JS API      & Frontend   & Interaktive Karte mit Aktivitäts-Markern \\
+Google Geocoding API    & Backend    & Ortsname → Koordinaten (Lat/Lng) \\
+Photon API (Komoot)     & Frontend   & Stadt-Autocomplete, kein API-Key nötig \\
+\bottomrule
+\end{tabularx}
+\caption{Technologie-Stack von unbored.ai}
+\end{table}
+
+\subsection{Frontend: React 18 + TypeScript + Vite}
+
+React wurde als UI-Framework gewählt, da es komponentenbasiertes Entwickeln ermöglicht und
+durch TypeScript eine vollständige Typsicherheit bietet. Anstelle des veralteten
+Create React App wird \textbf{Vite} als Build-Tool eingesetzt, das durch seinen
+nativen ES-Modul-Ansatz deutlich schnellere Start- und Hot-Reload-Zeiten bietet.
+
+\begin{techbox}{Vor- und Nachteile: React + TypeScript + Vite}
+\textbf{Vorteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{successborder}{+}]
+    \item Komponentenbasierte Architektur fördert Wiederverwendbarkeit und Testbarkeit
+    \item TypeScript verhindert zahlreiche Laufzeitfehler durch statische Typisierung
+    \item Vite: Dev-Server startet in unter 400\,ms, Hot Module Replacement in unter 100\,ms
+    \item Riesiges Ökosystem (Libraries, Tooling, Community)
+\end{itemize}
+\textbf{Nachteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{red!60}{-}]
+    \item Lernkurve für Einsteiger (JSX, Hooks, State-Management)
+    \item Versionskonflikte: Vite 8 benötigt Node.js 22.12+, was zu einem Downgrade zwang
+\end{itemize}
+\end{techbox}
+
+\subsection{Backend: Spring Boot 3.5 mit Java 21}
+
+Spring Boot dient als zentrales Backend-Framework. Es stellt den REST-Endpoint bereit,
+orchestriert die drei externen Dienste (Wetter, KI, Karten) und gibt das fertige
+\texttt{DayPlan}-Objekt an das Frontend zurück. Java 21 wird gezielt für
+\textbf{Records} genutzt – unveränderliche Datenklassen mit minimalem Boilerplate,
+ideal für DTOs wie \texttt{PlanRequest}, \texttt{Activity} oder \texttt{WeatherData}.
+Für HTTP-Calls an externe APIs kommt \textbf{WebClient} (Spring WebFlux) zum Einsatz,
+der reaktiv und non-blocking arbeitet. Die drei Service-Aufrufe (Wetter, KI, Geocoding)
+laufen sequentiell: zuerst \texttt{WeatherService}, dann \texttt{AiService}, danach
+\texttt{MapsService} pro Aktivität.
+
+\begin{techbox}{Vor- und Nachteile: Spring Boot + Java 21}
+\textbf{Vorteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{successborder}{+}]
+    \item Produktionserprobte, ausgereifte Plattform
+    \item Auto-Configuration reduziert Konfigurationsaufwand erheblich
+    \item Java Records: saubere, immutable Datenmodelle ohne Getter/Setter-Boilerplate
+    \item WebClient: reaktive, non-blocking HTTP-Calls für externe API-Anfragen
+\end{itemize}
+\textbf{Nachteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{red!60}{-}]
+    \item Höherer Speicherverbrauch und längerer Startprozess als z.\,B. Quarkus
+    \item Erster Maven-Start dauert durch Dependency-Download länger
+\end{itemize}
+\end{techbox}
+
+\subsection{OpenAI GPT-4o-mini (KI-Kern)}
+
+GPT-4o-mini ist das Herzstück der Applikation. Es erhält einen strukturierten Prompt –
+bestehend aus Wetterdaten, Interessen des Nutzers und Standort – und liefert dank
+dem \textbf{JSON Mode} (\texttt{response\_format: json\_object}) direkt
+maschinenlesbares JSON zurück. Das vermeidet jegliches Freitext-Parsing und macht
+den Output zuverlässig strukturiert. Der System-Prompt legt explizit fest, welche
+Aktivitätstypen bei schlechtem Wetter verboten sind:
+
+\begin{lstlisting}[caption={Wetter-Constraint im System-Prompt (AiService.java)}]
+WEATHER RULES - follow strictly:
+If suitableForOutdoor is false (rain, snow, storm, cold):
+do NOT suggest any outdoor activities such as walks, hikes,
+cycling, or parks. Choose only indoor alternatives.
+\end{lstlisting}
+
+\begin{techbox}{Vor- und Nachteile: OpenAI GPT-4o-mini}
+\textbf{Vorteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{successborder}{+}]
+    \item JSON Mode liefert zuverlässig strukturierten, schema-konformen Output
+    \item Versteht natürlichsprachige Constraints (Wetter, Präferenzen, Stimmung)
+    \item Deutlich günstiger als GPT-4o bei vergleichbarer Qualität für strukturierte Tasks
+    \item Kein eigenes Modell trainieren oder hosten nötig
+\end{itemize}
+\textbf{Nachteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{red!60}{-}]
+    \item Kosten pro API-Call (ca. \$0.15 / 1\,Mio. Input-Tokens)
+    \item Latenz: ca. 2--5 Sekunden pro Request
+    \item KI kann Orte halluzinieren (Geocoding fängt Fehler ab, gibt dann \texttt{lat/lng = 0})
+    \item Abhängigkeit von externem Dienst (Single Point of Failure)
+\end{itemize}
+\end{techbox}
+
+\subsection{OpenWeatherMap API}
+
+Die kostenlose Stufe der OpenWeatherMap-API liefert eine 5-Tage-Wettervorhersage in
+3-Stunden-Intervallen (40 Datenpunkte). Das Backend sucht den Mittags-Eintrag (12:00\,Uhr)
+für das gewünschte Datum und leitet daraus ab, ob Outdoor-Aktivitäten sinnvoll sind.
+
+\begin{warnbox}
+\textbf{Bekannte Einschränkung (kostenlose Stufe):}
+Wettervorhersagen sind maximal 5 Tage im Voraus verfügbar. Bei weiter entfernten Daten
+kommuniziert die Applikation dies transparent über ein gelbes Badge
+(\textit{«No forecast available for this date»}).
+\end{warnbox}
+
+\subsection{Google Maps JavaScript API \& Geocoding API}
+
+Google Maps wird für zwei Zwecke eingesetzt: Das \textbf{Backend} konvertiert mit der
+Geocoding API die von GPT vorgeschlagenen Ortsnamen («Swiss National Museum, Zurich»)
+in Koordinaten. Das \textbf{Frontend} zeigt diese Koordinaten via
+\texttt{@react-google-maps/api} als nummerierte, farbige Marker auf einer
+interaktiven Karte – inklusive Info-Popup bei Klick.
+
+\begin{techbox}{Vor- und Nachteile: Google Maps Platform}
+\textbf{Vorteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{successborder}{+}]
+    \item Branchenstandard mit sehr hoher Datenqualität weltweit
+    \item \$200 monatliches Gratisguthaben (\textasciitilde40\,000 Geocoding-Requests)
+    \item Gute React-Integration via offizieller Library
+\end{itemize}
+\textbf{Nachteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{red!60}{-}]
+    \item Kreditkarte zur Registrierung nötig (auch bei reiner Gratisnutzung)
+    \item Kostenpflichtig bei Überschreitung des monatlichen Guthabens
+\end{itemize}
+\end{techbox}
+
+\subsection{Photon API (Komoot) – Stadtsuche ohne API-Key}
+
+Für die Autocomplete-Funktion im Stadtfeld wird die freie \textbf{Photon-API} von
+Komoot verwendet. Sie basiert auf OpenStreetMap-Daten, liefert Ergebnisse auf Englisch
+(Parameter \texttt{lang=en}) und filtert gezielt auf Städte und Orte
+(\texttt{osm\_tag=place:city\&osm\_tag=place:town}). Ergebnisse werden nach
+OSM-Wichtigkeit sortiert, sodass bekannte Grossstädte automatisch zuerst erscheinen.
+Entscheidend: Sie benötigt \textbf{keinen API-Key}.
+
+\begin{techbox}{Vor- und Nachteile: Photon API}
+\textbf{Vorteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{successborder}{+}]
+    \item Vollständig kostenlos, kein API-Key, keine Billing-Registrierung
+    \item OpenStreetMap-Basis mit globaler Abdeckung
+    \item Englischsprachige Ausgabe via \texttt{lang=en}, Relevanz-Sortierung eingebaut
+    \item Debouncing (280\,ms) und Keyboard-Navigation im Frontend integriert
+\end{itemize}
+\textbf{Nachteile:}
+\begin{itemize}[noitemsep, topsep=2pt, label=\textcolor{red!60}{-}]
+    \item Kein offizielles SLA – externer Dienst ohne Verfügbarkeitsgarantie
+    \item Gelegentlich fehlende oder veraltete OSM-Einträge für kleinere Orte
+\end{itemize}
+\end{techbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{screenshot_2.png}
+\caption{Echtzeit-Autocomplete: Bei Eingabe von «Zuri» erscheinen sofort Vorschläge von der Photon-API – Zürich korrekt an erster Stelle}
+\end{figure}
+
+\newpage
+% ============================================================
+\section{Systemarchitektur}
+% ============================================================
+
+\subsection{Dreischichtige Architektur}
+
+unbored.ai folgt einer klassischen Dreischicht-Architektur: Browser (React) –
+Backend (Spring Boot) – Externe APIs. Der gesamte sicherheitskritische Code
+(API-Keys, Datentransformation) liegt im Backend; das Frontend hat nur Zugang
+zu den transformierten, sicheren Ergebnissen.
+
+\vspace{8pt}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={
+        draw=primary!50, fill=lightbg, rounded corners=7pt,
+        minimum width=3.0cm, minimum height=0.85cm,
+        font=\small\bfseries, text=primarydark, align=center
+    },
+    api/.style={
+        draw=accent!50, fill=accent!8, rounded corners=7pt,
+        minimum width=3.2cm, minimum height=0.85cm,
+        font=\small, text=accent!80!black, align=center
+    },
+    arr/.style={-{Stealth[length=5pt]}, thick, color=primary!60},
+    lbl/.style={font=\tiny, color=muted, midway}
+]
+    % Zeile 1: Frontend und Backend
+    \node[box] (fe)   at (0, 0)    {React\\Frontend};
+    \node[box] (be)   at (5.5, 0)  {Spring Boot\\Backend};
+
+    % Zeile 2: Photon und PlanService
+    \node[api] (ph)   at (0, -2)   {Photon\\(Komoot)};
+    \node[box] (plan) at (5.5, -2) {PlanService};
+
+    % Zeile 3: Drei Services (4 cm Abstand, 3 cm breite Boxen → 1 cm Lücke)
+    \node[box] (ws)   at (1.5, -4) {WeatherService};
+    \node[box] (as)   at (5.5, -4) {AiService};
+    \node[box] (ms)   at (9.5, -4) {MapsService};
+
+    % Zeile 4: Externe APIs (direkt unter den zugehörigen Services)
+    \node[api] (owm)  at (1.5, -6) {OpenWeatherMap};
+    \node[api] (oai)  at (5.5, -6) {OpenAI\\GPT-4o-mini};
+    \node[api] (gm)   at (9.5, -6) {Google\\Geocoding};
+
+    % Pfeile
+    \draw[arr] (fe)   -- node[above, lbl]{POST /api/plan/generate} (be);
+    \draw[arr] (ph)   -- node[right, lbl]{Autocomplete} (fe);
+    \draw[arr] (be)   -- (plan);
+    \draw[arr] (plan) -- (ws);
+    \draw[arr] (plan) -- (as);
+    \draw[arr] (plan) -- (ms);
+    \draw[arr] (ws)   -- (owm);
+    \draw[arr] (as)   -- (oai);
+    \draw[arr] (ms)   -- (gm);
+
+\end{tikzpicture}
+\caption{Systemarchitektur von unbored.ai}
+\end{figure}
+
+\subsection{Datenfluss}
+
+Ein vollständiger Planungsvorgang läuft in folgenden Schritten ab:
+
+\begin{enumerate}[label=\textcolor{primary}{\bfseries\arabic*.}, leftmargin=*]
+    \item Nutzer gibt Stadt, Datum und Interessen ein → Frontend sendet
+          \texttt{POST /api/plan/generate} an das Backend.
+    \item \textbf{WeatherService} ruft OpenWeatherMap ab, extrahiert den
+          Mittagswert des gewünschten Datums und berechnet die Outdoor-Eignung.
+    \item \textbf{AiService} erstellt einen strukturierten Prompt (Wetter, Interessen,
+          Standort, Datum) und ruft GPT-4o-mini im JSON Mode auf → erhält 4--6
+          Aktivitäten als valides JSON.
+    \item \textbf{MapsService} konvertiert jeden GPT-Ortsnamen via Google Geocoding
+          in Koordinaten und reichert die Aktivitäten an.
+    \item Backend gibt das fertige \texttt{DayPlan}-Objekt als JSON zurück.
+    \item Frontend rendert den Zeitstrahl und die Google Maps-Karte mit Markern.
+\end{enumerate}
+
+\subsection{API-Kontrakt (Auszug)}
+
+\begin{lstlisting}[caption={Request und Response von POST /api/plan/generate}]
+// Request
+{
+  "city": "Zurich, Switzerland",
+  "date": "2026-05-10",
+  "interests": ["outdoor", "food"],
+  "freeText": "I prefer quiet places"
+}
+
+// Response
+{
+  "weather": {
+    "description": "light rain",
+    "tempCelsius": 10.2,
+    "suitableForOutdoor": false,
+    "forecastAvailable": true
+  },
+  "activities": [{
+    "time": "09:00",
+    "title": "Visit the Swiss National Museum",
+    "description": "Explore Swiss history and culture in a stunning building.",
+    "locationName": "Swiss National Museum, Zurich",
+    "lat": 47.3791037,
+    "lng": 8.5405428,
+    "durationMinutes": 120,
+    "type": "culture"
+  }]
+}
+\end{lstlisting}
+
+\newpage
+% ============================================================
+\section{Werdegang und Entscheidungen}
+% ============================================================
+
+\subsection{Planung und Konzeption}
+
+Das Projekt startete mit der Festlegung des Use Cases: Ein Tagesplan-Generator,
+der mehrere Technologien zu einem sinnvollen Ganzen verbindet. In der Konzeptionsphase
+wurden folgende Kernfragen geklärt:
+
+\begin{itemize}[label=\textcolor{primary}{$\bullet$}, leftmargin=*]
+    \item Welche APIs liefern echten Mehrwert und lassen sich kostenlos/günstig
+          in einem Studenten-Projekt nutzen?
+    \item Wie werden Nutzerinteressen strukturiert erfasst (Tags vs. Freitext vs. beides)?
+    \item Wie stellt man sicher, dass die KI das Wetter zuverlässig berücksichtigt
+          und keine Outdoor-Aktivitäten bei Regen vorschlägt?
+    \item Wie werden API-Keys sicher und komfortabel verwaltet
+          (einmaliges Eintragen, kein versehentliches Committen)?
+\end{itemize}
+
+\subsection{Wichtige Entscheidungen im Detail}
+
+\subsubsection{Entscheidung: GPT-4o-mini statt GPT-4o}
+
+Ursprünglich war GPT-4o als Modell geplant. Beim ersten Testaufruf lieferte die
+OpenAI-API jedoch eine \texttt{403 Forbidden}-Antwort – der verwendete
+Service-Account-Key hat keinen Zugriff auf GPT-4o. Der sofortige Wechsel auf
+\textbf{GPT-4o-mini} löste das Problem. Für strukturierte JSON-Tasks bietet
+GPT-4o-mini nahezu identische Qualität bei deutlich niedrigeren Kosten
+(ca. 10× günstiger pro Token).
+
+\subsubsection{Entscheidung: Photon statt Google Places für Autocomplete}
+
+Für die Stadtsuche wurde zunächst die Google Places Autocomplete API evaluiert.
+Diese erfordert jedoch einen separaten API-Key, aktivierte Billing und verursacht
+Kosten ab dem ersten Call. Die \textbf{Photon-API} von Komoot bietet dieselbe
+Funktionalität vollständig kostenlos und ohne Schlüssel – auf Basis von
+OpenStreetMap-Daten, die durch den Parameter \texttt{lang=en} auf Englisch
+ausgeliefert werden. Photon sortiert Ergebnisse nach OSM-Wichtigkeit, sodass
+bekannte Grossstädte automatisch zuerst erscheinen.
+
+\subsubsection{Entscheidung: Vite 6 statt Vite 8}
+
+Beim automatisch generierten Frontend-Scaffold wurde Vite 8 installiert.
+Beim ersten Start erschien folgender Fehler:
+\textit{«Vite requires Node.js version 20.19+ or 22.12+»}, die vorhandene Version
+war 22.11.0. Da ein sofortiges Node.js-Upgrade nicht möglich war, wurde auf
+\textbf{Vite 6} zurückgegriffen – vollständig kompatibel und ohne Funktionsverlust.
+
+\subsubsection{Entscheidung: Einzelnes .env-File für alle Services}
+
+Die Applikation besteht aus zwei Diensten (Frontend und Backend), die insgesamt
+drei API-Keys benötigen. Um das Eintragen der Keys an mehreren Stellen zu
+vermeiden, wurde ein zentrales \texttt{.env}-File im Projektstamm eingerichtet.
+Ein Shell-Skript (\texttt{start.sh}) lädt dieses File beim Start beider Dienste
+und gibt die Umgebungsvariablen weiter. Das File ist in \texttt{.gitignore}
+eingetragen und wird nie eingecheckt.
+
+\subsubsection{Entscheidung: forecastAvailable-Flag statt stummem Fallback}
+
+Beim Testen mit Daten jenseits von 5 Tagen gab die Applikation stillschweigend
+das aktuelle Wetter zurück. Das Wetter-Badge zeigte z.\,B. «13.4°C – overcast clouds»,
+obwohl keine echte Vorhersage vorlag. Dies war für den Nutzer irreführend.
+
+Die Lösung: Das Datenmodell \texttt{WeatherData} erhielt ein zusätzliches Feld
+\texttt{forecastAvailable: boolean}. Der \texttt{WeatherService} setzt dieses auf
+\texttt{false}, sobald das gewünschte Datum nicht im Forecast-Fenster liegt.
+Das Frontend zeigt dann transparent ein gelbes Badge mit dem Hinweis, dass
+keine Wettervorhersage verfügbar ist.
+
+\subsection{Probleme und ihre Lösungen}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Problem} & \textbf{Ursache} & \textbf{Lösung} \\
+\midrule
+403 Forbidden (OpenAI) &
+  Service-Account-Key ohne GPT-4o-Berechtigung &
+  Wechsel auf GPT-4o-mini \\
+«No forecast» trotz <5 Tagen &
+  OpenWeatherMap kennt «Zurich, Switzerland» nicht (404) &
+  Stadtnamen vor dem Komma abschneiden \\
+CORS-Fehler im Browser &
+  Frontend auf Port 5174 (5173 belegt); CORS nur für 5173 &
+  Wildcard \texttt{localhost:*} in CORS-Config \\
+Dev-Server startet nicht &
+  Vite 8 erfordert Node.js 22.12+; vorhanden: 22.11.0 &
+  Downgrade auf Vite 6 \\
+KI ignoriert Wetter &
+  System-Prompt zu schwach («prefer indoor»)&
+  Explizite Verbotsliste im System-Prompt \\
+\bottomrule
+\end{tabularx}
+\caption{Aufgetretene Probleme und Lösungen}
+\end{table}
+
+\newpage
+% ============================================================
+\section{Lessons Learned}
+% ============================================================
+
+\subsection{Prompt Engineering ist eine eigene Disziplin}
+
+Die Qualität des generierten Tagesplans hängt direkt von der Qualität des GPT-Prompts ab.
+Ein schwacher Hinweis («prefer indoor activities») führte dazu, dass die KI bei Regen
+trotzdem Outdoor-Aktivitäten vorschlug. Erst durch explizite, konkrete Verbote
+(«do NOT suggest walks, hikes, parks, cycling») wurde das Verhalten zuverlässig.
+
+\begin{successbox}
+\textbf{Erkenntnis:} Prompt Engineering ist keine Nebensache – es ist ein iterativer
+Prozess, der konkretes Testen mit echten Szenarien erfordert. Vage Anweisungen
+werden von LLMs häufig ignoriert; präzise Verbote und Regeln wirken zuverlässig.
+\end{successbox}
+
+\subsection{API-Kompatibilität frühzeitig mit echten Keys testen}
+
+Zwei der grössten Probleme (Vite 8 vs. Node.js-Version, GPT-4o 403 Forbidden)
+wären durch frühes Testen mit echten Credentials und der realen Zielumgebung
+vermeidbar gewesen. Ein minimaler «Hello World»-Test mit jeder API zu Projektbeginn
+spart erheblichen Debugging-Aufwand am Ende.
+
+\subsection{Externe APIs an Systemgrenzen explizit transformieren}
+
+Das Problem mit «Zurich, Switzerland» zeigte: Daten, die vom Nutzer oder einem
+Drittsystem stammen, müssen an jeder API-Grenze bewusst transformiert werden.
+OpenWeatherMap erwartet nur den Stadtnamen – ein Komma mit Ländernamen dahinter
+führt zu einem stillen 404. Die Extraktion des Stadtnamens im \texttt{WeatherService}
+ist eine direkte Reaktion auf diesen Befund.
+
+\subsection{Fallbacks müssen den richtigen Fehlerstatus kommunizieren}
+
+Ursprünglich verwendeten zwei unterschiedliche Fehlerfälle (Stadt nicht gefunden
+vs. Datum ausserhalb Forecast-Fenster) denselben Fallback-Zustand. Das führte
+zu irreführenden Anzeigen. Die Lösung – ein explizites Flag im Datenmodell – zeigt,
+dass Fallbacks nicht nur das System stabil halten, sondern auch dem Nutzer
+transparent kommunizieren müssen, \textit{warum} etwas fehlt.
+
+\subsection{Single Source of Truth für Konfiguration lohnt sich}
+
+Das zentrale \texttt{.env}-File mit einem einzigen Start-Skript hat sich von
+Anfang an bewährt. Das Onboarding für die Applikation ist auf drei Schritte
+reduziert: Keys eintragen, \texttt{./start.sh} ausführen, Browser öffnen.
+
+\newpage
+% ============================================================
+\section{Ergebnis und Fazit}
+% ============================================================
+
+\subsection{Ergebnis}
+
+\begin{successbox}
+Das Ergebnis ist eine vollständig funktionsfähige Webanwendung, die alle
+geplanten Technologien erfolgreich verbindet:
+
+\begin{itemize}[noitemsep, topsep=4pt, label=\textcolor{successborder}{$\checkmark$}]
+    \item Stadtsuche mit Echtzeit-Autocomplete (Photon-API, englische Namen)
+    \item Wetterdatenabruf und -darstellung mit transparentem Fallback-Handling
+    \item KI-generierter, wettergerechter Tagesplan (GPT-4o-mini, JSON Mode)
+    \item Geocodierung aller GPT-vorgeschlagenen Orte (Google Geocoding)
+    \item Interaktive Karte mit nummerierten Markern und Info-Popups
+\end{itemize}
+\end{successbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{screenshot_3.png}
+\caption{Generierter Tagesplan für Zürich bei Regen (21.7°C, Light Rain): Obwohl «Running» und «Sport» als Interessen gewählt wurden, schlägt die KI ausschliesslich Indoor-Aktivitäten vor – das Wetter-Constraint greift zuverlässig}
+\end{figure}
+
+\subsection{Offene Punkte und Ausblick}
+
+Für eine produktionsreife Weiterentwicklung wären folgende Ergänzungen sinnvoll:
+
+\begin{itemize}[label=\textcolor{muted}{$\circ$}, leftmargin=*]
+    \item \textbf{Persistenz:} Pläne speichern und teilen (Datenbank + User-Accounts)
+    \item \textbf{Deployment:} Cloud-Hosting (z.\,B. Vercel für Frontend, Railway für Backend)
+    \item \textbf{Erweiterte Wettervorhersage:} Bezahl-Tier für 16-Tage-Vorschau
+    \item \textbf{Streaming:} OpenAI Streaming API für progressives Laden
+    \item \textbf{Mehrsprachigkeit:} Tagesplan in der Sprache des Nutzers ausgeben
+\end{itemize}
+
+\subsection{Fazit}
+
+Das Projekt zeigt eindrücklich, wie moderne APIs und Dienste – KI, Wetterdaten und
+Geodienste – zu einer kohärenten, nützlichen Anwendung zusammengefügt werden können,
+die ohne jeden einzelnen dieser Bausteine nicht funktionieren würde.
+
+Die grösste Erkenntnis ist, dass die Integration mehrerer externer APIs zwar komplex
+ist, aber mit sauberem Design (klare Service-Schichten, robuste Fallbacks, explizite
+Fehlerbehandlung, Prompt Engineering) gut beherrschbar bleibt. Technologietrends
+wie generative KI sind keine Blackbox – sie lassen sich mit den richtigen Werkzeugen
+gezielt und verlässlich in Applikationen einbinden.
+
+
+\end{document}
